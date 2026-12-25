@@ -3,7 +3,7 @@
 // pal: 0 = กลางคืนใต้แสงจันทร์, 1 = ป่าเรืองแสง, 2 = ฟ้าก่อนรุ่งสาง
 // ph (คน) และ pick (สัตว์): 0 = แบบแรก, 1 = แบบที่สอง ตามลำดับ
 // INTJ INTP ENTJ ENTP INFJ INFP ENFJ ENFP ISTJ ISFJ ESTJ ESFJ ISTP ISFP ESTP ESFP
-// credit: ชื่อไอจีที่จะขึ้นท้ายการ์ดผล เช่น '@ชื่อไอจี' เว้นว่าง = ไม่แสดง
-const PICK={kind:'p',sys:0,pal:0,credit:'',
+// credit: ข้อความท้ายการ์ดผล เช่น ชื่อเว็บหรือ '@ชื่อไอจี' เว้นว่าง = ไม่แสดง
+const PICK={kind:'p',sys:0,pal:0,credit:'moon16.netlify.app',
   ph:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
   pick:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};
