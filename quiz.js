@@ -92,9 +92,9 @@ function draw(){
   $('pic').querySelectorAll('.st').forEach((e,i)=>e.classList.toggle('lit',i<s.a.length))}
 
 // ถ่ายวิวเป็นภาพ ให้ฉาก 3D ใช้เป็นพื้นหลัง (ขนต้องมีพื้นหลังทึบถึงจะไม่โปร่ง)
-window.viewPicture=async(cw,ch)=>{
+window.viewPicture=async(cw,ch,up=0)=>{
   fit();const v=$('pic'),n=v.cloneNode(true),w=cw||v.clientWidth,h=ch||v.clientHeight,k=cw?1:Math.min(devicePixelRatio||1,2);
-  if(cw){const vh=340*ch/cw;n.setAttribute('viewBox',`130 ${382-vh} 340 ${vh}`)}
+  if(cw){const vh=340*ch/cw;n.setAttribute('viewBox',`130 ${382-vh+up*340/cw} 340 ${vh}`)}
   n.setAttribute('xmlns','http://www.w3.org/2000/svg');n.setAttribute('width',w*k);n.setAttribute('height',h*k);
   n.querySelectorAll('[data-k]').forEach(g=>g.classList.contains('on')||g.remove());
   n.querySelectorAll('.st').forEach(e=>e.setAttribute('fill','#fff2cf'));
