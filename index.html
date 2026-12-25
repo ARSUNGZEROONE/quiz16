@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ควิซทายไทป์ 3D</title>
+<meta name="description" content="ตอบ 20 ข้อ แล้วดูว่าใครจะบินมาหาเรา เล่นจบได้การ์ดตัวละครไว้ลงสตอรี่">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ควิซทายไทป์ 16 แบบ">
+<meta property="og:description" content="ตอบ 20 ข้อ แล้วดูว่าใครจะบินมาหาเรา เล่นจบได้การ์ดตัวละครไว้ลงสตอรี่">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://arsungzeroone.github.io/quiz16/">
+<meta property="og:image" content="https://arsungzeroone.github.io/quiz16/preview.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Bai+Jamjuree:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d1436;--panel:#1d2760;--ink:#eef1ff;--dim:#b4bde6;--acc:#cfe0ff;--glow:#fff2cf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Anuphan,"Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,.code{font-family:"Bai Jamjuree","Noto Sans Thai",sans-serif;font-weight:700;line-height:1.35;margin:0}
+h2{outline:0}p{margin:8px 0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:14px}
+button:focus-visible,#gl:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:652px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#stage{position:relative;height:clamp(200px,34vh,340px);overflow:hidden;background:#1b2260}
+#stage.end{height:clamp(380px,60vh,620px)}
+#pic,#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{background:#000;touch-action:pan-y;cursor:grab;outline-offset:-4px;opacity:0;transition:opacity .9s}
+#gl.on{opacity:1}
+#hero{position:absolute;inset:14px 0 auto;text-align:center;pointer-events:none}
+#hero h1{font-size:18px}#hero p,#hero button{display:none}
+#stage.intro{height:100vh;height:100svh;min-height:560px}#stage.intro~main{margin-top:-84px;position:relative;text-shadow:0 0 6px var(--bg),0 0 3px var(--bg)}#stage.intro~main small{color:var(--ink)}
+#sky16{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro #hero{inset:47% 0 auto;transform:translateY(-50%);padding-inline:16px;transition:opacity .4s}
+.intro.go #hero{opacity:0}
+.intro #hero{text-shadow:0 0 14px var(--bg),0 0 5px var(--bg)}.intro #hero button{text-shadow:none}
+.intro #hero h1{font-size:clamp(34px,6vw,56px);line-height:1.25}
+.intro #hero p{display:block;max-width:17em;margin:6px auto 18px;font-size:18px;text-wrap:balance}
+.intro #hero button{display:inline-block;pointer-events:auto;min-height:54px;padding:0 34px;font-size:20px;border-radius:27px}
+#msg{position:absolute;inset:45% 16px auto;text-align:center;margin:0}
+#pic g[data-k]{opacity:0;transition:opacity .8s}
+#pic g.on{opacity:1}
+#pic .st{fill:#8f9be0;opacity:.45;transition:fill .6s,opacity .6s}
+#pic .st.lit{fill:var(--glow);opacity:1}
+</style>
+<section id="stage"><svg id="pic" role="img" aria-label="ภาพวิวกลางคืนที่เปลี่ยนไปตามคำตอบ"></svg>
+<canvas id="gl" hidden tabindex="0" aria-label="ตัวละคร 3D ลากหรือกดลูกศรซ้ายขวาเพื่อหมุน"></canvas>
+<canvas id="sky16" hidden aria-hidden="true"></canvas>
+<div id="hero"><h1>ควิซทายไทป์<br class="br"> 16 แบบ</h1><p>ตอบ 20 ข้อ <br>แล้วดูว่าใครจะบินมาหาเรา</p><button id="start" class="go">เริ่มเล่น</button></div><p id="msg" hidden></p></section>
+<style>
+#quiz,#result{padding-top:8px}
+#count{color:var(--dim)}
+#bar{height:8px;border-radius:8px;background:var(--panel);overflow:hidden;margin:4px 0 16px}#bar i{display:block;height:100%;background:var(--glow);transition:width .25s}
+#q{font-size:21px;line-height:1.45}
+#opts{display:grid;gap:10px;margin:16px 0 8px}
+#opts button{line-height:1.45;background:var(--panel);padding:13px 16px;text-align:left}
+#opts button.mid{background:none;border:2px solid var(--panel);color:var(--dim)}
+@media(hover:hover){#opts button:hover{box-shadow:inset 0 0 0 2px var(--acc)}}
+#stage:not(.intro) .br{display:none}
+.plain{background:none;text-decoration:underline;padding:0 6px}
+.head{text-align:center}
+#type{font-size:64px;line-height:1.05;letter-spacing:.02em;color:var(--glow)}
+.head h2:not(#type){font-size:24px}.head .who{color:var(--dim);margin:2px 0 12px}#mkcard{margin-bottom:12px}
+.ax{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:2px solid var(--panel)}
+.ax b{font:700 40px/64px "Bai Jamjuree",sans-serif;height:64px;text-align:center;color:var(--bg);background:var(--acc);border-radius:16px}
+.ax strong{font-size:19px;line-height:1.35;display:block}.ax p{margin:2px 0 0}
+.go{background:var(--glow);color:#0d1436;font-weight:600;padding:0 22px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+small{font-size:14px;display:block;padding-block:20px 36px;color:var(--dim)}
+</style>
+<main class="wrap">
+<section id="quiz"><div id="count"></div><div id="bar"><i></i></div><h2 id="q" tabindex="-1"></h2><div id="opts"></div><button id="back" class="plain">ย้อนกลับ</button></section>
+<section id="result" hidden></section>
+<small>ควิซเล่นสนุก ไม่ใช่แบบทดสอบ MBTI ทางการ ผลเปลี่ยนได้ตามวันและอารมณ์</small>
+</main>
+<style>
+#card{border:0;padding:0;margin:auto;max-width:100vw;max-height:100vh;background:var(--bg);color:var(--ink);text-align:center}
+#card::backdrop{background:#070b22}
+#cardimg{display:block;margin:auto;max-width:100vw;height:calc(100vh - 104px);height:calc(100svh - 104px);aspect-ratio:9/16;object-fit:contain;-webkit-touch-callout:default}
+#card p{margin:6px 12px 0;font-size:15px;line-height:1.4}
+#card .row{margin:4px 0 6px;justify-content:center}
+</style>
+<dialog id="card" aria-label="การ์ดผลสำหรับสตอรี่"><img id="cardimg" alt=""><p>กดค้างที่ภาพเพื่อบันทึก หรือแคปหน้าจอ<br>แล้วเอาไปลงสตอรี่ได้เลย</p>
+<div class="row"><button id="cshare" class="go" hidden>แชร์ภาพ</button><button id="csave" class="plain" hidden>บันทึกภาพ</button><button id="cclose" class="plain">ปิด</button></div></dialog>
+<script src="picks.js"></script>
+<script src="card.js"></script>
+<script src="fly.js"></script>
+<script src="quiz.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="animals.js"></script>
+<script src="people.js"></script>
+<script src="plush.js"></script>
+<script src="character.js"></script>
+<script src="viewer.js"></script>
+</body></html>
