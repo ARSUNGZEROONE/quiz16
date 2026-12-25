@@ -112,7 +112,7 @@ function character(ty){
     try{await showCharacter(ty,()=>now===ty);if(now!==ty)return;m.hidden=true;name(ty)}catch(e){console.error(e);if(now!==ty)return;$('gl').hidden=true;m.textContent='เครื่องนี้เปิดภาพ 3D ไม่ได้ แต่อ่านผลด้านล่างได้ตามปกติ'}},60)}
 let failed=false;
 const who=ty=>window.characterInfo?.(ty);
-function name(ty){const w=who(ty),e=$('who');if(w&&e)e.textContent=`${w[1]}: ${w[2]}`}
+function name(ty){const w=who(ty),e=$('who');if(w&&e)e.textContent=`${w[1]}: `}
 addEventListener('character-ready',()=>now&&character(now));
 addEventListener('load',()=>{failed=!window.showCharacter;if(failed&&now)character(now)});
 
@@ -133,7 +133,7 @@ function show(focus){
     $('back').hidden=!i;if(focus)$('q').focus({preventScroll:true});
   }else{
     const ty=KS.map(k=>k[sum(k)>0?0:1]).join(''),r=T[ty],near=KS.filter(k=>Math.abs(sum(k))===1);
-    $('result').innerHTML=`<div class="head"><h2 id="type" tabindex="-1">${ty}</h2><h2>${r[0]}</h2><p class="who" id="who"></p><button id="mkcard" class="go">ทำการ์ดลงสตอรี่</button></div><p class="about">${ABOUT[ty].map(t=>`<span>${t}</span>`).join(' ')}</p>`+
+    $('result').innerHTML=`<div class="head"><h2 id="type" tabindex="-1">${ty}</h2><h2>${r[0]}</h2><p class="about"><span><i id="who"></i>${ABOUT[ty].join('</span> <span>')}</span></p><button id="mkcard" class="go">บันทึกรูป</button></div>`+
     [...ty].map(c=>`<div class="ax"><b>${c}</b><div><strong>${L[c][0]}</strong><p>${L[c][1]}</p></div></div>`).join('')+
     (near.length?`<p>ตัวที่ยังก้ำกึ่ง: ${near.map(k=>k[0]+'/'+k[1]).join(', ')}</p>`:'')+
     `<div class="row"><button id="copy" class="plain">คัดลอกผล</button><button id="again" class="plain">เล่นใหม่</button><button id="undo" class="plain">แก้ข้อล่าสุด</button></div>`;

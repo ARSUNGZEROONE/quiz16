@@ -60,7 +60,7 @@ button:focus-visible,#gl:focus-visible{outline:3px solid var(--glow);outline-off
 .plain{background:none;text-decoration:underline;padding:0 6px}
 .head{text-align:center}
 #type{font-size:64px;line-height:1.05;letter-spacing:.02em;color:var(--glow)}
-.head h2:not(#type){font-size:24px}.head .who{color:var(--dim);margin:2px 0 12px}#mkcard{margin-bottom:12px}.about{text-align:center;font-size:18px;font-weight:600;margin:8px auto 24px;}.about span{display:block}.about span:nth-child(n+3){font-weight:400;color:var(--glow)}.about span:nth-child(3){margin-top:6px}
+.head h2:not(#type){font-size:24px}.head .who{color:var(--dim);margin:2px 0 12px}#mkcard{position:fixed;z-index:5;right:max(16px,calc(50% - 310px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:52px;border-radius:26px;box-shadow:0 4px 18px #070b22cc}#result:not([hidden])~small{padding-bottom:100px}.about{margin:8px 0 18px}.about i{font-style:normal;color:var(--dim)}.about span{display:block}.about span:nth-child(n+3){color:var(--glow)}.about span:nth-child(3){margin-top:6px}
 .ax{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:2px solid var(--panel)}
 .ax b{font:700 40px/64px "Bai Jamjuree",sans-serif;height:64px;text-align:center;color:var(--bg);background:var(--acc);border-radius:16px}
 .ax strong{font-size:19px;line-height:1.35;display:block}.ax p{margin:2px 0 0}
@@ -79,8 +79,8 @@ small{font-size:14px;display:block;padding-block:20px 36px;color:var(--dim)}
 #card p{margin:6px 12px 0;font-size:15px;line-height:1.4}
 #card .row{margin:4px 0 6px;justify-content:center}
 </style>
-<dialog id="card" aria-label="การ์ดผลสำหรับสตอรี่"><img id="cardimg" alt=""><p>กดค้างที่ภาพเพื่อบันทึก หรือแคปหน้าจอ<br>แล้วเอาไปลงสตอรี่ได้เลย</p>
-<div class="row"><button id="cshare" class="go" hidden>แชร์ภาพ</button><button id="csave" class="plain" hidden>บันทึกภาพ</button><button id="cclose" class="plain">ปิด</button></div></dialog>
+<dialog id="card" aria-label="การ์ดผลสำหรับสตอรี่"><img id="cardimg" alt=""><p>กดค้างที่รูปเพื่อบันทึก หรือแคปหน้าจอ<br>แล้วเอาไปลงสตอรี่ได้เลย</p>
+<div class="row"><button id="cshare" class="go" hidden>แชร์รูป</button><button id="csave" class="plain" hidden>บันทึกรูป</button><button id="cclose" class="plain">ปิด</button></div></dialog>
 <script src="picks.js"></script>
 <script src="card.js"></script>
 <script src="fly.js"></script>
