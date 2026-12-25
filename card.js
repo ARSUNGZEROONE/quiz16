@@ -43,7 +43,7 @@ window.openCard=async(ty,name,btn)=>{
     // ปุ่มแชร์และบันทึกใช้ได้เมื่อหน้าเปิดบนเว็บของตัวเอง ในหน้า claude.ai ให้กดค้างหรือแคปแทน
     let top=false;try{top=window.top===window.self}catch(e){}
     $('cshare').hidden=!(top&&navigator.canShare?.({files:[file]}));$('csave').hidden=!top;
-    $('card').showModal();btn.textContent=old}
+    $('card').showModal();btn.textContent=old;stat('card','เปิดการ์ด')}
   catch(e){console.error(e);btn.textContent='ทำการ์ดไม่ได้ ลองแคปหน้าจอแทน'}
   busy=false};
 $('cshare').onclick=()=>navigator.share({files:[file]}).catch(()=>{});

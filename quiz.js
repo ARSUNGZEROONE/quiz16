@@ -141,10 +141,10 @@ function show(focus){
     $('mkcard').onclick=e=>openCard(ty,r[0],e.currentTarget);
     $('copy').onclick=async()=>{let m='คัดลอกแล้ว';const w=who(ty);try{await navigator.clipboard.writeText(`เราได้ ${ty} (${r[0]})${w?' ตัวละคร: '+w[1]:''} ${r[1]} ${r[2]}`)}catch(e){m='คัดลอกไม่ได้ ลองแคปหน้าจอแทน'}$('copy').textContent=m};
     $('again').onclick=()=>{s={v:2,a:[]};show(1);scrollTo(0,0)};$('undo').onclick=()=>{s.a.pop();show(1);scrollTo(0,0)};
-    if(focus){$('type').focus({preventScroll:true});scrollTo(0,0)}
+    if(focus){stat('finish','เล่นจบ');stat('type-'+ty,'ได้ '+ty);$('type').focus({preventScroll:true});scrollTo(0,0)}
   }
 }
-$('start').onclick=()=>{$('stage').classList.add('go');flock.scatter(()=>{s.go=1;show(1);scrollTo(0,0)})};
+$('start').onclick=()=>{stat('start','เริ่มเล่น');$('stage').classList.add('go');flock.scatter(()=>{s.go=1;show(1);scrollTo(0,0)})};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b){s.a.push(+b.dataset.v);show(1)}};
 $('back').onclick=()=>{s.a.pop();show(1)};
 const hot=window.claude?.hot,start=d=>{if(d?.v===2&&Array.isArray(d.a))s={v:2,a:d.a,go:d.go};show()};

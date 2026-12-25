@@ -4,6 +4,7 @@
 // ph (คน) และ pick (สัตว์): 0 = แบบแรก, 1 = แบบที่สอง ตามลำดับ
 // INTJ INTP ENTJ ENTP INFJ INFP ENFJ ENFP ISTJ ISFJ ESTJ ESFJ ISTP ISFP ESTP ESFP
 // credit: ข้อความท้ายการ์ดผล เช่น ชื่อเว็บหรือ '@ชื่อไอจี' เว้นว่าง = ไม่แสดง
-const PICK={kind:'p',sys:0,pal:0,credit:'moon16.netlify.app',
+// stats: ชื่อบัญชี GoatCounter สำหรับนับคนเล่น (ดูตัวเลขที่ https://ชื่อนี้.goatcounter.com) เว้นว่าง = ไม่นับ
+const PICK={kind:'p',sys:0,pal:0,credit:'moon16.netlify.app',stats:'moon16',
   ph:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
   pick:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};
