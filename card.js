@@ -22,18 +22,18 @@ ESTP:['คนอื่นยังชั่งใจอยู่ คนนี้
 ESFP:['มาถึงเมื่อไหร่','บรรยากาศก็สนุกขึ้นเมื่อนั้น','ส่วนเรื่องหนักของตัวเอง','ไม่ต้องยิ้มรับคนเดียวก็ได้']};
 async function paint(ty,name){
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),w=window.characterInfo?.(ty);
-  const view=await viewPicture(W,H,205);x.fillStyle='#000';x.fillRect(0,0,W,H); // พื้นดำจำเป็น ไม่งั้นขนกึ่งโปร่งจะเพี้ยนเป็นสีเทา
+  const view=await viewPicture(W,H,125);x.fillStyle='#000';x.fillRect(0,0,W,H); // พื้นดำจำเป็น ไม่งั้นขนกึ่งโปร่งจะเพี้ยนเป็นสีเทา
 
   let ok=false;try{ok=!!window.cardShot&&cardShot(view,W,H,x)}catch(e){console.error(e)}
   if(!ok)x.drawImage(view,0,0);
   const say=(t,y,font,col,sp='0px')=>{x.font=font;x.fillStyle=col;x.letterSpacing=sp;x.textAlign='center';x.shadowColor='rgba(8,12,40,.55)';x.shadowBlur=18;
     const m=x.measureText(t).width;x.save();x.translate(W/2,y);if(m>940)x.scale(940/m,940/m);x.fillText(t,0,0);x.restore()};
   await Promise.all([`700 200px ${F}`,`600 60px ${F2}`,`400 40px ${F2}`].map(f=>document.fonts.load(f,'กAไ').catch(()=>{})));
-  say(ty,446,`700 220px ${F}`,'#fff2cf','6px');
-  say(name,530,`700 64px ${F}`,'#eef1ff');
-  if(w)say(w[1],604,`400 42px ${F2}`,'#cfe0ff');
-  ABOUT[ty].forEach((t,i)=>say(t,[1392,1446,1506,1560][i],`${i<2?600:400} 42px ${F2}`,i<2?'#eef1ff':'#fff2cf'));
-  if(PICK.credit)say(PICK.credit,1850,`400 36px ${F2}`,'#cfe0ff');
+  say(ty,526,`700 220px ${F}`,'#fff2cf','6px');
+  say(name,610,`700 64px ${F}`,'#eef1ff');
+  if(w)say(w[1],684,`400 42px ${F2}`,'#cfe0ff');
+  ABOUT[ty].forEach((t,i)=>say(t,[1472,1526,1586,1640][i],`${i<2?600:400} 42px ${F2}`,i<2?'#eef1ff':'#fff2cf'));
+  if(PICK.credit)say(PICK.credit,1886,`400 36px ${F2}`,'#cfe0ff');
   return c}
 window.openCard=async(ty,name,btn)=>{
   if(busy)return;busy=true;const old=btn.textContent;btn.textContent='กำลังทำการ์ด…';await new Promise(r=>setTimeout(r,40));

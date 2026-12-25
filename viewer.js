@@ -31,7 +31,7 @@ window.showCharacter=async(code,live)=>{
 window.cardShot=(view,w,h,x)=>{
   if(!R||!sc||!rt)return false;
   const bg=sc.background,pr=R.getPixelRatio(),y=rt.rotation.y,bx=rt.userData.body.rotation.x,tex=new THREE.CanvasTexture(view);tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;
-  const k=new THREE.PerspectiveCamera(32,w/h,.1,60),d=(h/213)/(2*Math.tan(16*Math.PI/180));k.position.set(0,.12*d,d);k.lookAt(0,0,0);k.setViewOffset(w,h,0,24,w,h);
+  const k=new THREE.PerspectiveCamera(32,w/h,.1,60),d=(h/213)/(2*Math.tan(16*Math.PI/180));k.position.set(0,.12*d,d);k.lookAt(0,0,0);k.setViewOffset(w,h,0,-56,w,h);
   try{R.setPixelRatio(1);R.setSize(w,h,false);sc.background=tex;rt.rotation.y=yaw0;rt.userData.body.rotation.x=0;R.render(sc,k);x.drawImage(R.domElement,0,0)}
   finally{sc.background=bg;rt.rotation.y=y;rt.userData.body.rotation.x=bx;R.setPixelRatio(pr);tex.dispose();draw(performance.now())}
   return true};
